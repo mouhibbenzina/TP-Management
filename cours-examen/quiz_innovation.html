@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Management de l'Innovation</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; padding: 30px; }
+.container { max-width: 800px; margin: auto; }
+h1 { text-align: center; color: #1a1a2e; margin-bottom: 5px; font-size: 26px; }
+.sub { text-align: center; color: #666; margin-bottom: 25px; font-size: 14px; }
+.card { background: #fff; border-radius: 12px; padding: 22px 25px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.q { font-weight: 600; color: #1a1a2e; margin-bottom: 12px; line-height: 1.5; }
+.q span { background: #e94560; color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 20px; margin-right: 10px; }
+.btn { background: #1a1a2e; color: #fff; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: #e94560; }
+.answer { display: none; margin-top: 12px; padding: 15px; background: #f8f9fa; border-left: 4px solid #e94560; border-radius: 6px; line-height: 1.7; color: #333; font-size: 14px; }
+.show { display: block; }
+input[type="text"] { width: 100%; padding: 10px 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 14px; margin-bottom: 10px; outline: none; }
+input[type="text"]:focus { border-color: #1a1a2e; }
+.check-btn { background: #27ae60; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-left: 8px; }
+.check-btn:hover { background: #219a52; }
+.feedback { font-size: 13px; margin-top: 5px; }
+.correct { color: #27ae60; }
+.wrong { color: #e94560; }
+.progress { text-align: center; margin-bottom: 20px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📘 Management de l'Innovation</h1>
+<p class="sub">Répondez, puis cliquez sur "Voir la réponse" pour vérifier</p>
+<div class="progress" id="progress"></div>
+
+<div id="quiz"></div>
+
+</div>
+
+<script>
+const questions = [
+{
+q: "Selon le Manuel d'Oslo (OCDE, 2005), quelles sont les 4 catégories d'innovation ? Donnez un exemple pour chacune.",
+a: "1) Innovation de produit (ex: smartphone)<br>2) Innovation de procédé (ex: chaîne d'assemblage robotisée)<br>3) Innovation d'organisation (ex: télétravail généralisé)<br>4) Innovation de commercialisation (ex: vente en ligne avec abonnement)"
+},
+{
+q: "Expliquez la différence entre innovation incrémentale, innovation adjacente, innovation de rupture et innovation radicale. Donnez un exemple pour chaque.",
+a: "<b>Inc</b>rémentale</b> : améliore un produit existant sur un marché mature (ex: nouveaux iPhone chaque année).<br><b>Adjacente</b> : prolonge la vie d'un produit avec un nouvel usage ou une techno d'un autre marché (ex: Post-it 3M).<br><b>Rupture</b> : rend accessible au plus grand nombre (ex: Free Mobile forfait 20€, Spotify).<br><b>Radicale</b> : crée un marché totalement nouveau (ex: téléviseur, Apple 1, casque VR)."
+},
+{
+q: "Décrivez les 5 générations de modèles du processus d'innovation. Quelle différence entre modèles linéaires et intégrés ?",
+a: "1) <b>Science-Push</b> (1950-60) : science → marché (linéaire)<br>2) <b>Demand Pull</b> (fin 60) : marché → R&D (linéaire)<br>3) <b>Coupling</b> : combinaison push+pull avec rétroaction<br>4) <b>Integrated / Chain-linked</b> (Kline & Rosenberg 86) : parallèle, conception au centre<br>5) <b>SIN</b> (Rothwell) : réseau, TIC, horizontal<br><br><b>Différence</b> : linéaires = chemin unique séquentiel ; intégrés = non-linéaires avec rétroactions et réseau."
+},
+{
+q: "Présentez le modèle de Nonaka et Takeuchi. Quelles sont ses 5 phases ?",
+a: "Le développement systématique de nouvelles connaissances conduit à l'innovation.<br><br>Les 5 phases :<br>1) Partage des connaissances tacites<br>2) Création de concepts<br>3) Justification des concepts<br>4) Création d'un archétype<br>5) Diffusion des connaissances dans l'organisation<br><br>La connaissance est un actif stratégique : le pouvoir d'une entreprise tient plus à ses capacités intellectuelles qu'à ses actifs matériels."
+},
+{
+q: "Quels sont les 9 blocs du Business Model Canvas d'Osterwalder ? Différence entre Business Model et Business Plan ?",
+a: "<b>9 blocs</b> : 1) Proposition de valeur, 2) Segments clients, 3) Canaux, 4) Relation client, 5) Revenus, 6) Ressources clés, 7) Activités clés, 8) Partenaires clés, 9) Structure de coûts.<br><br><b>Différence</b> : Le Business Model décrit comment l'entreprise crée, délivre et capte la valeur (stratégique). Le Business Plan est un document financier détaillé pour rassurer les investisseurs."
+},
+{
+q: "Selon Schumpeter, quel est le rôle de l'entrepreneur ? Quelles sont ses 4 fonctions principales ? Citez 3 caractéristiques des entrepreneurs qui réussissent.",
+a: "<b>Rôle</b> : L'entrepreneur est l'innovateur qui introduit de « nouvelles combinaisons » (nouveaux produits, moyens de production, formes d'organisation).<br><br><b>4 fonctions</b> : 1) Identifier une opportunité, 2) Créer une nouvelle entreprise, 3) Introduire une innovation (gap filler), 4) Prendre des risques personnels.<br><br><b>3 caractéristiques</b> : dynamisme et besoin de réalisation, indépendance et leadership, persévérance et passion."
+}
+];
+
+const quiz = document.getElementById('quiz');
+questions.forEach((item, i) => {
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<div class="q"><span>Q${i+1}</span>${item.q}</div>
+<div class="answer" id="ans${i}">${item.a}</div>
+<button class="btn" onclick="toggle(${i})">Voir la réponse</button>
+`;
+quiz.appendChild(card);
+});
+
+function toggle(i) {
+const el = document.getElementById('ans'+i);
+const btn = el.nextElementSibling;
+if(el.classList.contains('show')) {
+el.classList.remove('show');
+btn.textContent = 'Voir la réponse';
+} else {
+el.classList.add('show');
+btn.textContent = 'Masquer la réponse';
+}
+}
+</script>
+</body>
+</html>
